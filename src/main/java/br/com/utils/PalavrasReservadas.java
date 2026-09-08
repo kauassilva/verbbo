@@ -46,9 +46,6 @@ public class PalavrasReservadas {
         add(new String[]{"ou"}, TokenType.CONECTOR_OU);
         add(new String[]{"para"}, TokenType.CONECTOR_PARA);
 
-        add(new String[]{";"}, TokenType.PONTUACAO_PONTO_E_VIRGULA);
-        add(new String[]{"."}, TokenType.PONTUACAO_PONTO);
-        add(new String[]{":"}, TokenType.PONTUACAO_DOIS_PONTOS);
         add(new String[]{"("}, TokenType.PONTUACAO_ABRE_PARENTESES);
         add(new String[]{")"}, TokenType.PONTUACAO_FECHA_PARENTESES);
         add(new String[]{"{"}, TokenType.PONTUACAO_ABRE_CHAVES);

@@ -11,7 +11,7 @@ public record PrintStatement(Expression expression) implements Statement {
 
     @Override
     public List<String> getDeclaredVariables() {
-        return List.of(); // Comando de impressão não declara variáveis
+        return List.of();
     }
 
     @Override

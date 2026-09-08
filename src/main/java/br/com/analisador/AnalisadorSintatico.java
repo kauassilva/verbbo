@@ -217,8 +217,6 @@ public class AnalisadorSintatico {
         pularRuidoEIdentificadores();
         Expression condition = parseExpression();
         pularRuidoEIdentificadores();
-        match(TokenType.CONDICIONAL_ENTAO);
-        pularRuidoEIdentificadores();
         Statement thenCondition = parseStatement();
         Statement elseCondition = null;
         if (match(TokenType.CONDICIONAL_SENAO)) {

@@ -12,11 +12,6 @@ public class JavaCodeGenerator {
     private final String className;
     private final String pathToClass;
 
-    public JavaCodeGenerator() {
-        this.className = "Main";
-        this.pathToClass = "target/generated/";
-    }
-
     public JavaCodeGenerator(String className, String pathToClass) {
         this.className = className;
         this.pathToClass = pathToClass;
@@ -50,33 +45,6 @@ public class JavaCodeGenerator {
         } catch (Exception e) {
             throw new GeneratorException("Erro na geração: " + e.getMessage(), e);
         }
-    }
-
-    public String generateToString(Program program, TabelaSimbolos tabela) throws GeneratorException {
-        try {
-            CodeWriter w = new CodeWriter();
-            w.writeLine("public class " + className + " {");
-            w.indent();
-            w.writeLine("public static void main(String[] args) {");
-            w.indent();
-            JavaCodeGenVisitor visitor = new JavaCodeGenVisitor(w, tabela);
-            program.accept(visitor);
-            w.unindent();
-            w.writeLine("}");
-            w.unindent();
-            w.writeLine("}");
-            return w.toString();
-        } catch (Exception e) {
-            throw new GeneratorException("Erro na geração: " + e.getMessage(), e);
-        }
-    }
-
-    public void exibirCodigo(String source) {
-        System.out.println("\n" + "=".repeat(60));
-        System.out.printf("  %s%s.java  %n", pathToClass, className);
-        System.out.println("=".repeat(60));
-        System.out.println(source);
-        System.out.println("=".repeat(60));
     }
 
     public void writeJavaFile(Program programa, TabelaSimbolos tabelaSimbolos) throws GeneratorException {

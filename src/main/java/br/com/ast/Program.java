@@ -23,7 +23,6 @@ public record Program(List<Statement> statements) implements Node {
         return sb.append("]").toString();
     }
 
-    //Retorna todas as variáveis declaradas no programa.
     public List<String> getAllDeclaredVariables() {
         List<String> declared = new ArrayList<>();
         for (Statement stmt : statements) {
@@ -32,7 +31,6 @@ public record Program(List<Statement> statements) implements Node {
         return declared;
     }
 
-    //Retorna todas as variáveis usadas no programa.
     public List<String> getAllUsedVariables() {
         List<String> used = new ArrayList<>();
         for (Statement stmt : statements) {

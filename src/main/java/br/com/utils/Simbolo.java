@@ -5,7 +5,7 @@ import br.com.token.TokenType;
 public class Simbolo {
     private final TokenType tipoVariavel; // numero, texto, booleano
     private final String nome;
-    private Object valor; // valor atual da variável
+    private Object valor;
     private boolean inicializada;
 
     public Simbolo(String nome, TokenType tipoVariavel) {
@@ -32,15 +32,6 @@ public class Simbolo {
 
     public Object getValor() {
         return valor;
-    }
-
-    public void setValor(Object valor) {
-        this.valor = valor;
-        this.inicializada = true;
-    }
-
-    public boolean isInicializada() {
-        return inicializada;
     }
 
     @Override

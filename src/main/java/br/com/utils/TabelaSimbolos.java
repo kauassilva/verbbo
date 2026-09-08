@@ -9,7 +9,6 @@ public class TabelaSimbolos {
     private final Deque<Map<String, Simbolo>> scopes = new ArrayDeque<>();
 
     public TabelaSimbolos() {
-        // Inicializa com escopo global
         pushScope();
     }
 
@@ -66,18 +65,6 @@ public class TabelaSimbolos {
      */
     public boolean exists(String name) {
         return lookup(name) != null;
-    }
-
-    /**
-     * Atualiza o valor de uma variável existente
-     */
-    public boolean update(String name, Object value) {
-        Simbolo symbol = lookup(name);
-        if (symbol == null) {
-            return false;
-        }
-        symbol.setValor(value);
-        return true;
     }
 
     public void printScopes() {

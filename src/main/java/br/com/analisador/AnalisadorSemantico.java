@@ -25,11 +25,6 @@ public class AnalisadorSemantico {
         this.debugMode = debugMode;
     }
 
-    // Sobrecarga para manter compatibilidade caso necessário (default false)
-    public AnalisadorSemantico() {
-        this(false);
-    }
-
     public void analisar(Program program) throws SemanticException {
         // Primeira passagem: coleta declarações
         Set<String> variaveisDeclaradas = coletarDeclaracoes(program.statements());
@@ -65,8 +60,6 @@ public class AnalisadorSemantico {
                 }
             } else if (stmt instanceof WhileStatement whileStmt) {
                 vars.addAll(coletarDeclaracoes(whileStmt.body()));
-            } else if (stmt instanceof BlockStatement block) {
-                vars.addAll(coletarDeclaracoes(block.statements()));
             }
         }
         return vars;
@@ -83,8 +76,6 @@ public class AnalisadorSemantico {
             analisarIfStatement(ifStmt, todasVariaveis);
         } else if (stmt instanceof WhileStatement whileStmt) {
             analisarWhileStatement(whileStmt, todasVariaveis);
-        } else if (stmt instanceof BlockStatement block) {
-            analisarBlockStatement(block, todasVariaveis);
         } else if (stmt instanceof SequenceStatement seq) {
             analisarSequenceStatement(seq, todasVariaveis);
         }
@@ -197,14 +188,6 @@ public class AnalisadorSemantico {
 
         tabelaSimbolos.pushScope();
         for (Statement stmt : whileStmt.body()) {
-            analisarStatement(stmt, todasVariaveis);
-        }
-        tabelaSimbolos.popScope();
-    }
-
-    private void analisarBlockStatement(BlockStatement block, Set<String> todasVariaveis) {
-        tabelaSimbolos.pushScope();
-        for (Statement stmt : block.statements()) {
             analisarStatement(stmt, todasVariaveis);
         }
         tabelaSimbolos.popScope();
@@ -409,13 +392,5 @@ public class AnalisadorSemantico {
 
     public TabelaSimbolos getTabelaSimbolos() {
         return tabelaSimbolos;
-    }
-
-    public List<String> getErros() {
-        return erros;
-    }
-
-    public boolean temErros() {
-        return !erros.isEmpty();
     }
 }

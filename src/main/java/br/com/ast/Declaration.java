@@ -11,7 +11,7 @@ public record Declaration(TokenType tipo, String nome, Expression inicializador)
 
     @Override
     public List<String> getDeclaredVariables() {
-        return List.of(nome); //declara uma variável
+        return List.of(nome);
     }
 
     @Override

@@ -122,11 +122,6 @@ public class JavaCodeGenVisitor implements Visitor<Void> {
         return null;
     }
 
-    @Override
-    public Void visitBlockStatement(BlockStatement blockStatement) {
-        return null;
-    }
-
     // helper methods
     private String emitExpression(Expression expr) {
         if (expr instanceof Literal) {

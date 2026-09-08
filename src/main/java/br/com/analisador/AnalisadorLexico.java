@@ -31,7 +31,6 @@ public class AnalisadorLexico {
 
             Token token;
 
-            // Numero
             if (Character.isDigit(caractereAtual)) {
                 token = lerNumero();
             }
@@ -43,14 +42,12 @@ public class AnalisadorLexico {
             else if (Character.isLetter(caractereAtual) || "áàâãéêíóôõúç".indexOf(caractereAtual) >= 0 || caractereAtual == '$') {
                 token = lerPalavra();
             }
-            // Operadores e simbolos
             else if (";<>:(){}=!+-*/".indexOf(caractereAtual) >= 0) {
                 token = lerOperadorOuSimbolo();
             } else {
                 token = lerErroLexico();
             }
 
-            // Adiciona o token na lista de tokens
             tokens.add(token);
 
         }
