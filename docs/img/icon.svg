@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verbbo">
+    <defs>
+        <mask id="letra-v">
+            <rect width="512" height="512" fill="#fff"/>
+            <path d="M138 150 L256 384 L374 150 L322 150 L256 284 L190 150 Z" fill="#000"/>
+        </mask>
+    </defs>
+    <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#E3B341" mask="url(#letra-v)"/>
+</svg>

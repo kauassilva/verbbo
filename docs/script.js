@@ -129,27 +129,27 @@ function getSymbolType(sym) {
 }
 
 function getColorForType(type) {
-    if (type.includes('VERBO')) return 'text-purple-400';
-    if (type.includes('TIPO')) return 'text-cyan-400';
-    if (type.includes('LITERAL')) return 'text-green-400';
-    if (type.includes('VARIAVEL')) return 'text-yellow-400';
-    if (type.includes('ERRO')) return 'text-red-500';
-    if (type.includes('RUIDO')) return 'text-gray-500 opacity-50';
-    if (type.includes('CONDICIONAL')) return 'text-pink-400';
-    return 'text-gray-300';
+    if (type.includes('VERBO')) return 'text-tokverbo';
+    if (type.includes('TIPO')) return 'text-toktipo';
+    if (type.includes('LITERAL')) return 'text-tokliteral';
+    if (type.includes('VARIAVEL') || type === 'DECLARACAO_VARIAVEL') return 'text-tokvar';
+    if (type.includes('ERRO')) return 'text-tokerro';
+    if (type.includes('RUIDO')) return 'text-tokruido';
+    if (type.includes('CONDICIONAL')) return 'text-tokcond';
+    return 'text-tokid';
 }
 
 function criarElementoToken(index, type, value) {
     const colorClass = getColorForType(type);
     const tokenEl = document.createElement('div');
 
-    tokenEl.className = `token-entry flex items-center gap-4 p-2 rounded bg-white/5 border border-white/5 hover:border-white/20 transition-colors cursor-default group`;
+    tokenEl.className = `token-entry flex items-center gap-4 p-2 rounded border border-line hover:border-linestrong transition-colors cursor-default group`;
 
     tokenEl.innerHTML = `
-        <span class="text-gray-600 w-6 text-right text-xs font-mono select-none">${index}.</span>
-        <span class="${colorClass} font-bold text-xs md:text-sm tracking-wide">${type}</span>
-        <div class="flex-1 h-[1px] bg-white/5 group-hover:bg-white/10 transition-colors"></div>
-        <span class="text-gray-200 bg-black/30 px-2 py-1 rounded font-mono text-sm border border-white/5">'${value}'</span>
+        <span class="text-muted w-6 text-right text-xs font-mono select-none">${index}.</span>
+        <span class="${colorClass} font-semibold text-xs md:text-sm tracking-wide">${type}</span>
+        <div class="flex-1 h-px bg-line"></div>
+        <span class="text-paper bg-ink px-2 py-1 rounded font-mono text-sm border border-line">'${value}'</span>
     `;
 
     outputDiv.appendChild(tokenEl);

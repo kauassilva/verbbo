@@ -3,64 +3,73 @@ body {
     padding: 0;
 }
 
-/* Scrollbar Personalizado */
+/* Pular para o conteúdo — visível só ao ganhar foco via teclado */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    background: #E3B341;
+    color: #171521;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 0.375rem;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Foco visível consistente em toda a página */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #E3B341;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #0f0c29;
+    background: #171521;
 }
 ::-webkit-scrollbar-thumb {
-    background: #302b63;
+    background: #29253A;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #8b5cf6;
-}
-
-.glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-panel {
-    background: rgba(15, 12, 41, 0.7);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    transition: border-color 0.3s ease;
-}
-
-.glass-panel:hover {
-    border-color: rgba(6, 182, 212, 0.4);
-}
-
-.bg-mesh {
-    background-color: #0f0c29;
-    background-image:
-            radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
-            radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%),
-            radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    background: #6E6688;
 }
 
 .custom-caret {
-    caret-color: #06b6d4;
+    caret-color: #E3B341;
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-10px);
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+
+    .token-entry {
+        animation: slideIn 0.2s ease-out forwards;
     }
 }
 
-.token-entry {
-    animation: slideIn 0.3s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
 }
