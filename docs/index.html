@@ -4,8 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verbbo | O compilador que fala português</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Compilador didático que traduz frases em português para Java, com análise léxica, sintática e semântica.">
+    <link rel="canonical" href="https://kauassilva.github.io/verbbo/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kauassilva.github.io/verbbo/">
+    <meta property="og:title" content="Verbbo | O compilador que fala português">
+    <meta property="og:description" content="Compilador didático que traduz frases em português para Java, com análise léxica, sintática e semântica.">
+    <meta property="og:image" content="https://kauassilva.github.io/verbbo/img/og.png">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -15,37 +21,8 @@
 
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['Fraunces', 'Georgia', 'serif'],
-                        sans: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    },
-                    colors: {
-                        ink: '#171521',
-                        surface: '#1D1A29',
-                        paper: '#F4F1EA',
-                        muted: '#ABA6B8',
-                        line: '#29253A',
-                        linestrong: '#6E6688',
-                        accent: '#E3B341',
-                        accenthover: '#F0C868',
-                        tokverbo: '#E38B6B',
-                        toktipo: '#6FBF95',
-                        tokliteral: '#7CA9E3',
-                        tokvar: '#A78BD1',
-                        tokcond: '#D17A9E',
-                        tokerro: '#E35D5D',
-                        tokruido: '#8B84A3',
-                        tokid: '#D6D2E0',
-                    },
-                }
-            }
-        }
-    </script>
+    <!-- Por último, na mesma posição em que o CDN injetava o CSS -->
+    <link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="bg-ink text-paper font-sans min-h-screen selection:bg-accent selection:text-ink">
 
