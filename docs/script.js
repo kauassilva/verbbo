@@ -164,3 +164,5 @@ function limpar() {
 
 sourceInput.addEventListener('input', analisar);
 window.addEventListener('load', analisar);
+
+document.getElementById('year').textContent = new Date().getFullYear();
